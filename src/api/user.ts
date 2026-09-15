@@ -5,7 +5,11 @@ import {
   ApiResponseUserList,
   ApiRequestDeleteUser,
   ApiResponseDeleteUser,
-  ApiResponseLoginUserInfo
+  ApiResponseLoginUserInfo,
+  ApiRequestCentralUserAction,
+  ApiRequestUpdateCentralUserStatus,
+  ApiResponseResetCentralUserPassword,
+  ApiResponseCentralUserAction
 } from "@/types";
 
 // 获取用户登录信息的接口
@@ -29,6 +33,34 @@ export function deleteUser(
   const url = `/api/user/delete`;
   return request<ApiRequestDeleteUser, ApiResponseDeleteUser>(
     url,
+    "POST",
+    data
+  );
+}
+
+export function resetCentralUserPassword(
+  data: ApiRequestCentralUserAction
+): Observable<ApiResponseResetCentralUserPassword> {
+  return request<
+    ApiRequestCentralUserAction,
+    ApiResponseResetCentralUserPassword
+  >("/api/user/password/reset", "POST", data);
+}
+
+export function updateCentralUserStatus(
+  data: ApiRequestUpdateCentralUserStatus
+): Observable<ApiResponseCentralUserAction> {
+  return request<
+    ApiRequestUpdateCentralUserStatus,
+    ApiResponseCentralUserAction
+  >("/api/user/status/update", "POST", data);
+}
+
+export function logoutCentralUserSessions(
+  data: ApiRequestCentralUserAction
+): Observable<ApiResponseCentralUserAction> {
+  return request<ApiRequestCentralUserAction, ApiResponseCentralUserAction>(
+    "/api/user/sessions/logout",
     "POST",
     data
   );

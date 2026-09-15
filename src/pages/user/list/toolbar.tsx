@@ -1,4 +1,4 @@
-import { Flex, Button, Input } from "antd";
+import { Button, Input } from "antd";
 import { SyncOutlined } from "@ant-design/icons";
 import userListStore from "./userListContext";
 import useUserList from "./useUserList";
@@ -10,15 +10,7 @@ function Toolbar() {
   const { fetch } = useUserList();
 
   return (
-    <Flex
-      className="workspace-toolbar"
-      style={{
-        marginBottom: "20px"
-      }}
-      gap="middle"
-      justify="space-between"
-      wrap
-    >
+    <div className="workspace-toolbar">
       <div className="workspace-toolbar__actions">
         <Button
           type="primary"
@@ -36,7 +28,7 @@ function Toolbar() {
           onSearch={setKeyword}
         />
       </div>
-    </Flex>
+    </div>
   );
 }
 

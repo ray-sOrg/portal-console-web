@@ -28,10 +28,17 @@ export interface ApiRequestUserList {
 }
 
 export interface User {
-  role: string;
+  role: string | null;
   username: string;
   uuid: string;
-  create_time: string;
+  oidcSubject: string;
+  displayName: string | null;
+  email: string | null;
+  enabled: boolean;
+  emailVerified: boolean;
+  requiredActions: string[];
+  mapped: boolean;
+  create_time: string | null;
 }
 
 export interface ApiResponseUserList {
@@ -50,6 +57,33 @@ export interface ApiResponseDeleteUser {
   message: string;
   data: {
     user_id: string;
+  };
+}
+
+export interface ApiRequestCentralUserAction {
+  oidcSubject: string;
+}
+
+export interface ApiRequestUpdateCentralUserStatus
+  extends ApiRequestCentralUserAction {
+  enabled: boolean;
+}
+
+export interface ApiResponseResetCentralUserPassword {
+  code: number;
+  message: string;
+  data: {
+    username: string;
+    temporaryPassword: string;
+  };
+}
+
+export interface ApiResponseCentralUserAction {
+  code: number;
+  message: string;
+  data: {
+    oidcSubject: string;
+    enabled?: boolean;
   };
 }
 

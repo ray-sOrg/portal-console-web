@@ -19,8 +19,12 @@ const useUserListStore = create<UserListStore>(set => ({
   userList: [],
   total: 0,
   setLoading: loading => set({ loading }),
-  setPage: page => set(state => ({ ...state.page, page })),
-  setKeyword: keyword => set({ keyword })
+  setPage: page => set({ page }),
+  setKeyword: keyword =>
+    set(state => ({
+      keyword,
+      page: { ...state.page, pageNumber: 1 }
+    }))
 }));
 
 export default useUserListStore;
